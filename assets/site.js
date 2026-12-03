@@ -6,7 +6,8 @@
   // ---------- Configuração ----------
   var SISTEMA = 'https://script.google.com/macros/s/AKfycbzALu9rD7YwGHVgaIZSY_UgFbv7F-Ij3jkjyX6cpwqrUYijL5YgLs887Ys3b-AvLyvqEQ/exec';
   var CONFIG = {
-    agendar: SISTEMA,
+    sistema: SISTEMA,
+    agendar: 'agendar.html',
     api: SISTEMA + '?api=site',
     transparenciaCompleta: SISTEMA + '?pagina=transparente',
     email: 'peamlabomar@ufc.br',
@@ -82,7 +83,7 @@
           '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>' +
         '<nav class="menu" id="menu-principal" aria-label="Menu principal">' +
           MENU.map(function (m) { return '<a href="' + m[1] + '"' + (m[0] === pagina ? ' aria-current="page"' : '') + '>' + m[2] + '</a>'; }).join('') +
-          '<a class="agendar" href="' + CONFIG.agendar + '">Agendar</a>' +
+          '<a class="agendar" href="' + CONFIG.agendar + '"' + (pagina === 'agendar' ? ' aria-current="page"' : '') + '>Agendar</a>' +
         '</nav>' +
       '</div></header>';
 

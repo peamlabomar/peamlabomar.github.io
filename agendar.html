@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar · PEAM</title>
+<meta name="description" content="Agende gratuitamente a Trilha Ecológica, o PEAM Itinerante ou uma vaga no Vem Trilhar.">
+<meta property="og:title" content="Agendar · PEAM">
+<meta property="og:description" content="Agende gratuitamente a Trilha Ecológica, o PEAM Itinerante ou uma vaga no Vem Trilhar.">
+<meta name="theme-color" content="#082758">
+<link rel="icon" href="assets/img/numar-simbolo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="agendar">
+<div id="cabecalho"></div>
+<noscript><p style="padding:12px 20px;background:#fff3d1">Para ver o menu e os dados ao vivo, ative o JavaScript. Navegue: <a href="index.html">Início</a> · <a href="agendar.html">Agendar</a> · <a href="peam.html">O PEAM</a> · <a href="equipe.html">Equipe</a> · <a href="nucleo.html">Núcleo</a> · <a href="pesquisa.html">Pesquisa</a> · <a href="galeria.html">Galeria</a> · <a href="transparencia.html">Transparência</a></p></noscript>
+<main id="conteudo" tabindex="-1">
+<section class="abertura abertura-curta" aria-labelledby="t-agendar">
+  <div class="dentro">
+    <p class="rotulo">Agendamento gratuito</p>
+    <h1 id="t-agendar">Agende com <span>o PEAM</span></h1>
+    <p class="chamada">Escolha a atividade e uma das datas livres. A equipe confirma os pedidos de Trilha Ecológica e PEAM Itinerante por e-mail em até 48 horas; as inscrições no Vem Trilhar são confirmadas na hora.</p>
+  </div>
+</section>
+<section class="secao-agendar" aria-label="Formulário de agendamento">
+  <div class="dentro">
+    <iframe id="quadro-agendar" title="Formulário de agendamento do PEAM" loading="eager"></iframe>
+    <p class="fora-quadro">O formulário não carregou? <a id="link-direto" href="#" rel="noopener">Abra o agendamento em outra aba</a> ou escreva para <a href="mailto:peamlabomar@ufc.br">peamlabomar@ufc.br</a>.</p>
+  </div>
+</section>
+</main>
+<div id="rodape"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var base = PEAM.config.sistema;
+  var tipo = new URLSearchParams(location.search).get('tipo');
+  var q = '?embed=1' + (/^(TRILHA|ITINERANTE|VEM_TRILHAR)$/.test(tipo || '') ? '&tipo=' + tipo : '');
+  var quadro = document.getElementById('quadro-agendar');
+  quadro.src = base + q;
+  document.getElementById('link-direto').href = base + q.replace('embed=1', 'embed=0');
+  window.addEventListener('message', function (ev) {
+    var h = ev.data && ev.data.peamAltura;
+    if (typeof h === 'number' && h > 300 && h < 20000) quadro.style.height = (h + 24) + 'px';
+  });
+})();
+</script>
+</body>
+</html>
