@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesquisa e Formação · LAMARIS</title>
+<meta name="description" content="O LAMARIS, Laboratório de Educação Ambiental Marinha e Inclusão Socioambiental do LABOMAR/UFC: pesquisa, materiais de acesso livre e formação.">
+<meta property="og:title" content="Pesquisa e Formação · LAMARIS">
+<meta property="og:description" content="O LAMARIS, Laboratório de Educação Ambiental Marinha e Inclusão Socioambiental do LABOMAR/UFC: pesquisa, materiais de acesso livre e formação.">
+<meta name="theme-color" content="#082758">
+<link rel="icon" href="assets/img/numar-simbolo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="pesquisa">
+<div id="cabecalho"></div>
+<noscript><p style="padding:12px 20px;background:#fff3d1">Para ver o menu e os dados ao vivo, ative o JavaScript. Navegue: <a href="index.html">Início</a> · <a href="peam.html">O PEAM</a> · <a href="equipe.html">Equipe</a> · <a href="nucleo.html">Núcleo</a> · <a href="pesquisa.html">Pesquisa</a> · <a href="galeria.html">Galeria</a> · <a href="transparencia.html">Transparência</a></p></noscript>
+<main id="conteudo" tabindex="-1">
+<section class="abertura" aria-labelledby="t-pesquisa"><div class="anel a1" aria-hidden="true"></div><div class="anel a2" aria-hidden="true"></div><div class="anel a3" aria-hidden="true"></div><div class="anel a4" aria-hidden="true"></div>
+  <div class="dentro">
+    <p class="rotulo"><img src="assets/img/lamaris-simbolo.svg" alt="" width="34" height="34">LAMARIS</p>
+    <h1 id="t-pesquisa">Pesquisa e <span>Formação</span></h1>
+    <p class="oficial">LAMARIS · Laboratório de Educação Ambiental Marinha e Inclusão Socioambiental</p>
+    <p class="chamada">O braço de pesquisa e formação do NuMar: transforma a experiência do PEAM em conhecimento, materiais de acesso livre e novos educadores ambientais.</p>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-faz">
+  <div class="dentro">
+    <p class="sobretitulo">O que o LAMARIS faz</p>
+    <h2 id="t-faz">Da prática à pesquisa</h2>
+    <div class="grade">
+      <article class="cartao cor" style="--cor:var(--azul)"><h3>Metodologia</h3><p>Sistematiza a forma de trabalhar do PEAM: roteiros, dinâmicas e avaliação das atividades.</p></article>
+      <article class="cartao cor" style="--cor:var(--verde)"><h3>Materiais de acesso livre</h3><p>Guias, manuais e catálogos para escolas, educadores e o público, disponíveis gratuitamente.</p></article>
+      <article class="cartao cor" style="--cor:var(--amarelo-vivo)"><h3>Formação</h3><p>Prepara estudantes para atuar como educadores ambientais, com o Manual do Educador e o acompanhamento das atividades.</p></article>
+      <article class="cartao cor" style="--cor:var(--coral)"><h3>Produção científica</h3><p>Trabalhos de Conclusão de Curso, artigos e apresentações em eventos científicos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="secao papel" aria-labelledby="t-producao">
+  <div class="dentro">
+    <p class="sobretitulo">Produção</p>
+    <h2 id="t-producao">Materiais e publicações</h2>
+    <p class="lead">Tudo o que o LAMARIS produz, em ordem do mais recente.</p>
+    <div class="producao" id="producao"><div class="vazio">Carregando…</div></div>
+  </div>
+</section>
+</main>
+<div id="rodape"></div>
+<script src="assets/site.js"></script>
+<script>
+PEAM.dados().then(function (d) {
+  var l = d.lamaris || [], el = document.getElementById('producao');
+  if (!l.length) { el.innerHTML = '<div class="vazio">Os materiais aparecem aqui em breve.</div>'; return; }
+  el.innerHTML = l.map(function (x) {
+    var s = String(x.situacao || '').toLowerCase(), breve = s.indexOf('breve') !== -1, pre = s.indexOf('preliminar') !== -1;
+    var sit = breve ? '<span class="sit breve">Em breve</span>' : pre ? '<span class="sit pre">Versão preliminar</span>' : '<span class="sit pub">Acesso livre</span>';
+    var miolo = '<span class="tipo">' + PEAM.esc(x.tipo) + '</span><span><span class="tit">' + PEAM.esc(x.titulo) + '</span><span class="aut">' +
+      PEAM.esc([x.autoria, x.ano].filter(Boolean).join(' · ')) + '</span></span>' + sit;
+    return x.link && !breve ? '<a class="item-prod" href="' + PEAM.esc(x.link) + '" rel="noopener">' + miolo + '</a>' : '<div class="item-prod">' + miolo + '</div>';
+  }).join('');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipe · PEAM</title>
+<meta name="description" content="Educadoras e educadores ambientais do PEAM: estudantes bolsistas e voluntários da UFC.">
+<meta property="og:title" content="Equipe · PEAM">
+<meta property="og:description" content="Educadoras e educadores ambientais do PEAM: estudantes bolsistas e voluntários da UFC.">
+<meta name="theme-color" content="#082758">
+<link rel="icon" href="assets/img/numar-simbolo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="equipe">
+<div id="cabecalho"></div>
+<noscript><p style="padding:12px 20px;background:#fff3d1">Para ver o menu e os dados ao vivo, ative o JavaScript. Navegue: <a href="index.html">Início</a> · <a href="peam.html">O PEAM</a> · <a href="equipe.html">Equipe</a> · <a href="nucleo.html">Núcleo</a> · <a href="pesquisa.html">Pesquisa</a> · <a href="galeria.html">Galeria</a> · <a href="transparencia.html">Transparência</a></p></noscript>
+<main id="conteudo" tabindex="-1">
+<section class="abertura" aria-labelledby="t-equipe"><div class="anel a1" aria-hidden="true"></div><div class="anel a2" aria-hidden="true"></div><div class="anel a3" aria-hidden="true"></div><div class="anel a4" aria-hidden="true"></div>
+  <div class="dentro">
+    <p class="rotulo">Equipe</p>
+    <h1 id="t-equipe">Quem faz <span>o PEAM acontecer</span></h1>
+    <p class="chamada">Educadoras e educadores ambientais: estudantes bolsistas e voluntários da UFC, que atuam do planejamento à avaliação das atividades.</p>
+  </div>
+</section>
+<section class="secao" aria-label="Integrantes da equipe">
+  <div class="dentro">
+    <div id="lista-equipe"><div class="vazio">Carregando a equipe…</div></div>
+  </div>
+</section>
+<section class="secao papel" aria-labelledby="t-coord">
+  <div class="dentro duas-colunas">
+    <div class="texto"><p class="sobretitulo">Coordenação</p><h2 id="t-coord">Coordenação</h2><p>Ravena Nogueira coordena o PEAM, o NuMar e o LAMARIS.</p></div>
+    <div class="cartao"><h3>Quer fazer parte?</h3><p>Estudantes da UFC podem participar como voluntários ou bolsistas, de acordo com os editais. Escreva para <a href="mailto:peamlabomar@ufc.br">peamlabomar@ufc.br</a>.</p></div>
+  </div>
+</section>
+</main>
+<div id="rodape"></div>
+<script src="assets/site.js"></script>
+<script>
+PEAM.dados().then(function (d) {
+  var el = document.getElementById('lista-equipe'), eq = d.equipe || [];
+  if (!eq.length) { el.innerHTML = '<div class="vazio">A apresentação da equipe aparece aqui assim que as fichas forem preenchidas.</div>'; return; }
+  el.className = 'equipe';
+  el.innerHTML = eq.map(function (p) {
+    return '<article class="pessoa">' + (p.foto ? '<img src="' + PEAM.esc(p.foto) + '" alt="Foto de ' + PEAM.esc(p.nome) + '" loading="lazy" referrerpolicy="no-referrer">' : '') +
+      '<div><b>' + PEAM.esc(p.nome) + '</b><small>' + PEAM.esc(p.funcao) + '</small><p>' + PEAM.esc(p.bio) + '</p></div></article>';
+  }).join('');
+});
+</script>
+</body>
+</html>

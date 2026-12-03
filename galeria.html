@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria · PEAM</title>
+<meta name="description" content="Fotos das ações do PEAM: Trilha Ecológica, PEAM Itinerante e Vem Trilhar.">
+<meta property="og:title" content="Galeria · PEAM">
+<meta property="og:description" content="Fotos das ações do PEAM: Trilha Ecológica, PEAM Itinerante e Vem Trilhar.">
+<meta name="theme-color" content="#082758">
+<link rel="icon" href="assets/img/numar-simbolo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="galeria">
+<div id="cabecalho"></div>
+<noscript><p style="padding:12px 20px;background:#fff3d1">Para ver o menu e os dados ao vivo, ative o JavaScript. Navegue: <a href="index.html">Início</a> · <a href="peam.html">O PEAM</a> · <a href="equipe.html">Equipe</a> · <a href="nucleo.html">Núcleo</a> · <a href="pesquisa.html">Pesquisa</a> · <a href="galeria.html">Galeria</a> · <a href="transparencia.html">Transparência</a></p></noscript>
+<main id="conteudo" tabindex="-1">
+<section class="abertura" aria-labelledby="t-galeria"><div class="anel a1" aria-hidden="true"></div><div class="anel a2" aria-hidden="true"></div><div class="anel a3" aria-hidden="true"></div><div class="anel a4" aria-hidden="true"></div>
+  <div class="dentro">
+    <p class="rotulo">Galeria</p>
+    <h1 id="t-galeria">Por onde <span>o PEAM passou</span></h1>
+    <p class="chamada">Trilha Ecológica, PEAM Itinerante e Vem Trilhar em imagens. Todas as fotos são publicadas com autorização de uso de imagem.</p>
+  </div>
+</section>
+<section class="secao" aria-label="Fotos">
+  <div class="dentro">
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos por atividade"></div>
+    <div id="galeria"><div class="vazio">Carregando fotos…</div></div>
+  </div>
+</section>
+</main>
+<div id="rodape"></div>
+<script src="assets/site.js"></script>
+<script>
+PEAM.dados().then(function (d) {
+  var todas = d.galeria || [], el = document.getElementById('galeria'), filtros = document.getElementById('filtros');
+  var cats = []; todas.forEach(function (f) { if (f.categoria && cats.indexOf(f.categoria) === -1) cats.push(f.categoria); });
+  function mostrar(cat) {
+    PEAM.fotos(el, cat ? todas.filter(function (f) { return f.categoria === cat; }) : todas, 'fotos');
+    filtros.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === cat)); });
+  }
+  if (cats.length > 1) {
+    filtros.innerHTML = '<button type="button" data-cat="">Todas</button>' + cats.map(function (c) { return '<button type="button" data-cat="' + PEAM.esc(c) + '">' + PEAM.esc(c) + '</button>'; }).join('');
+    filtros.onclick = function (ev) { var b = ev.target.closest('button'); if (b) { mostrar(b.getAttribute('data-cat')); PEAM.anunciar('Mostrando ' + (b.textContent === 'Todas' ? 'todas as fotos' : 'fotos de ' + b.textContent) + '.'); } };
+  } else filtros.hidden = true;
+  mostrar('');
+});
+</script>
+</body>
+</html>
